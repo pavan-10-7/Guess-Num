@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Base layout */
+html, body {
+height: 100%;
+}
+body {
+background-color: #222;
+color: #fff;
+font-family: 'Press Start 2P', cursive;
+margin: 0;
+position: relative;
+overflow: hidden;
+}
+
+
+/* Buttons (shared) */
+.btn {
+font-family: inherit;
+padding: 12px 22px;
+border: 2px solid #fff;
+background: #3a3a3a;
+color: #fff;
+border-radius: 12px;
+cursor: pointer;
+}
+.btn:hover { filter: brightness(1.15); }
+
+
+/* Top bar */
+#again {
+position: absolute;
+top: 18px;
+left: 18px;
+}
+.range {
+position: absolute;
+top: 24px;
+right: 22px;
+}
+
+
+/* Title + number box */
+h1 {
+text-align: center;
+margin-top: 56px;
+font-size: 26px;
+}
+#number-box {
+font-size: 64px;
+width: 150px;
+height: 150px;
+background: #fff;
+color: #222;
+line-height: 150px;
+margin: 28px auto 10px auto;
+text-align: center;
+}
+hr {
+width: 90vw;
+opacity: 0.25;
+margin: 14px auto 0 auto;
+}
+
+
+/* --- QUADRANTS ---
+3rd quadrant center (left-bottom): input + check
+4th quadrant center (right-bottom): message + score + highscore
+*/
+
+
+
+#guess-input {
+position: absolute;
+left: 25vw; /* X center of Q3 */
+top: 70vh; /* Y center of Q3 (slightly above for stacking) */
+transform: translate(-50%, -50%);
+width: 140px;
+padding: 12px;
+font-size: 22px;
+text-align: center;
+border: 2px solid #fff;
+border-radius: 12px;
+background: #111;
+color: #fff;
+}
+#check {
+position: absolute;
+left: 25vw; /* X center of Q3 */
+top: 80vh; /* below the input */
+transform: translate(-50%, -50%);
+}
+
+
+/* Message (Q4 top), Score (Q4 middle), Highscore (Q4 bottom) */
+#message {
+position: absolute;
+left: 75vw; /* X center of Q4 */
+top: 62vh;
+transform: translate(-50%, -50%);
+text-align: center;
+}
+
+
+/* Use :has() to target the paragraphs that contain the score/highscore spans */
+p:has(#score) {
+position: absolute;
+left: 75vw;
+top: 72vh;
+transform: translate(-50%, -50%);
+margin: 0;
+}
+
+
+p:has(#highscore) {
+position: absolute;
+left: 75vw;
+top: 82vh;
+transform: translate(-50%, -50%);
+margin: 0;
+}
+
+
+/* Ensure other paragraphs (like the range text) keep default flow */
+#message, p:has(#score), p:has(#highscore) { width: max-content; }
+
+
+/* Correct state */
+.green-bg { background-color: #60b347 !important; }
